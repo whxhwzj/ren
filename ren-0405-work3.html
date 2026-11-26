@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>城市书店周末活动展示</title>
+    <style>
+
+        /* 页面整体：背景渐变 + 居中布局（用 text-align 和 inline-block，不用 margin/padding/border） */
+        body {
+            font-family: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #FFF8E8, #FCE9C9);
+            color: #4A3426;
+            text-align: center;
+        }
+
+        /* 主内容“卡片”区域，用 box-shadow 制造层次感，不用 border/padding/margin */
+        .page {    /*CSS类选择器*/
+            display: inline-block;
+            background-color: #FCE9C9;
+            box-shadow: 0 0 30px rgba(80, 58, 35, 0.25);
+            text-align: left;
+            max-width: 720px;
+        }
+
+        /* 群组选择器：统一标题的颜色与字间距 */
+        h1, h2, h3, h4, h5, h6 {
+            color: #6B4A2F;
+            letter-spacing: 1px;
+        }
+
+        /* 类选择器：居中与右对齐 */
+        .center {
+            text-align: center;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        /* 只作用在 p 标签、id 为 intro */
+        /* 说明：p#intro 只匹配 <p id="intro">，不会影响 <h2 id="intro"> */
+        p#intro {     /*p#intro 属于 复合选择器*/
+            font-size: 140%;
+            font-weight: bold;
+            color: #E07A5F;
+        }
+
+        /* 活动介绍的普通段落：通过行高与字间距来增强视觉舒适度（不用 padding/margin） */
+        .intro-text {
+            line-height: 1.7;
+            letter-spacing: 0.5px;
+        }
+
+        /* 表格所在区域标题 */
+        .section-title {
+            text-align: center;
+        }
+
+        /* 表格基础样式：用背景色和行高区分层次，不用 border/padding/margin */
+        table {
+            width: 100%;
+            background-color: #FFF8EC;
+            font-size: 90%;
+        }
+
+        th {
+            background-color: #F7E3C4;
+            font-weight: bold;
+            text-align: left;
+            line-height: 2.2;
+        }
+
+        td {
+            line-height: 2.0;
+        }
+
+        /* 斑马纹行效果，让表格更易读 */
+        table tr:nth-child(even) {
+            background-color: #FFF3DC;
+        }   /*选中每个 table 中，作为父元素第偶数个子元素的 tr,nth-child是CSS自带的伪类选择器*/
+
+        /* 鼠标移入整行高亮显示 */
+        table tr:hover {
+            background-color: #F8DDB6;
+        }
+
+        /* 后代选择器：div 里的 table 里的 a
+           只突出显示报名名单中的名字链接，不影响其他链接 */
+        div table a {
+            font-weight: bold;
+            font-size: 110%;
+            color: #C25B3F;
+        }
+
+        /* 全局链接伪类样式 */
+        a:link {      /*a:link 是 CSS 里的链接伪类选择器*/
+            color: #C96A4A;
+            text-decoration: none;
+        }
+
+        a:visited {
+            color: #9A7B4F;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #F08A5D;
+            text-decoration: underline;
+        }
+
+        a:active {      /*a:active 是 CSS 里的链接激活伪类选择器*/
+            color: #D95F3B;
+            text-decoration: underline;
+        }
+
+        /* 带类名的链接：重点与次要链接 */
+        a.red:link {
+            color: #E76F51;
+        }
+
+        a.red:active {      /*选中 <a> 元素中 class 包含 red、并且正在被点击激活的链接。*/
+            color: #C94F2D;
+        }
+
+        a.blue:link {
+            color: #6B8E5A;
+        }
+
+        a.blue:active {
+            color: #B85C38;
+        }
+
+        /* 段落首字放大 + 特别颜色，营造杂志风排版感 */
+        p::first-letter { /*p::first-letter 是 CSS 的伪元素选择器*/
+            font-size: 180%;
+            color: #E07A5F;
+        }
+
+        /*  CSS 伪元素选择器
+	div 的第一行高亮
+           底部公告区的第一行会格外醒目，其他 div 第一行也会略微强调 */
+        div::first-line {
+            color: #C95F3F;
+            font-weight: bold;
+        }
+
+        /* 底部公告文字略小，让层次更清晰 */
+        .notice {
+            font-size: 90%;/*父元素字体大小的*/
+            line-height: 1.6;
+            background-color: #FFF6E5;
+        }
+
+        /* 小分隔线：用背景渐变模拟，无 border */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, rgba(122,78,45,0), rgba(122,78,45,0.6), rgba(122,78,45,0));
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- 顶部标题区 -->
+    <h1 class="center">亲子故事会 · Kids Story Time</h1>
+
+    <div class="divider"></div><br>
+
+    <!-- 活动介绍区 -->
+    <div>
+        <!-- 这个 h2 使用 id="intro"，但样式只写了 p#intro，所以它显示为普通 h2 -->
+        <h2 id="intro" class="center">本周主题：月亮灯下的亲子共读</h2>
+
+        <p class="intro-text right">
+            这个周末的下午，城市书店会铺上软软的地垫，摆上绘本和小熊玩偶，邀请爸爸妈妈和小朋友一起走进故事森林。我们会共读《月亮灯》，跟着小兔子寻找回家的路，也会请每位小朋友说说自己最喜欢的一页，让故事在童言童语里慢慢长大。
+        </p>
+
+        <p class="intro-text center">
+            故事结束后还有亲子手工时间：用彩纸做一盏属于自己的小月亮灯，贴上一颗星星，把今晚的勇气和想象带回家。现场准备温牛奶和小饼干，家长可以和孩子一起坐在小圆桌旁，慢慢读、慢慢聊，让这个下午变得柔软又明亮。
+        </p>
+
+        <!-- 这个 p 使用 id="intro"，会被 p#intro 高亮处理 -->
+        <p id="intro">
+            每场只留 12 组亲子家庭，适合 3—8 岁小朋友。报名成功后我们会用短信确认，请留下方便联系的手机号；如果孩子有小名，也欢迎一起写上，让故事姐姐在现场叫出他的名字。
+        </p>
+    </div>
+
+    <br><div class="divider"></div><br>
+
+    <!-- 活动报名情况表格区 -->
+    <div>
+        <h3 class="section-title">小小听众报名名单</h3>
+
+        <table>
+            <tr>
+                <th>编号</th>
+                <th>儿童昵称 / 姓名</th>
+                <th>联系方式</th>
+                <th>报名状态</th>
+            </tr>
+            <tr>
+                <td>01</td>
+                <td><a href="https://example.com/person1">多多（4岁）</a></td>
+                <td>138****0001</td>
+                <td>已确认席位</td>
+            </tr>
+            <tr>
+                <td>02</td>
+                <td><a href="https://example.com/person2">球球（5岁）</a></td>
+                <td>139****0002</td>
+                <td>待确认</td>
+            </tr>
+            <tr>
+                <td>03</td>
+                <td>果果（6岁）</td>
+                <td>137****0003</td>
+                <td>候补名单</td>
+            </tr>
+            <tr>
+                <td>04</td>
+                <td>点点（3岁）</td>
+                <td>136****0004</td>
+                <td>已确认席位</td>
+            </tr>
+        </table>
+    </div>
+
+    <br><div class="divider"></div><br>
+
+    <!-- 页面链接区：这里的链接样式不会被 div table a 放大字号，因为不在 table 里 -->
+    <div class="center">
+        <p>
+            <a class="red" href="https://hongchenwusdnu.github.io/bookstore/job4.html">查看往期亲子故事会照片</a><br>
+            <a class="blue" href="https://whxhwzj.github.io/index/ren-0405-work2/ren-0405-work2.html">在线咨询亲子活动详情</a>
+        </p>
+    </div>
+
+    <br><div class="divider"></div><br>
+
+    <!-- 底部公告区：第一行被 div::first-line 强调 -->
+    <div class="notice">
+        城市书店亲子阅读区：幸福路 88 号，地铁二号线“图书城站”A 口出后步行三分钟。<br>
+        活动时间：本周六下午 15:00—16:30，建议提前 10 分钟到场签到。<br>
+        温馨提醒：现场有地垫和绘本，小朋友可以穿舒服的袜子；如孩子对牛奶或饼干过敏，请提前告诉故事姐姐。
+    </div>
+
+    <br>
+
+</div>
+
+</body>
+</html>
